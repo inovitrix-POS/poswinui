@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="POS_System.Views.LoginWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Grid Background="White">
+        <Border Background="LightGray"
+                Padding="40"
+                MaxWidth="400"
+                HorizontalAlignment="Center"
+                VerticalAlignment="Center"
+                CornerRadius="8">
+            
+            <StackPanel Spacing="16">
+                <TextBlock Text="POS System Login"
+                          FontSize="24"
+                          FontWeight="Bold"
+                          HorizontalAlignment="Center"
+                          AutomationProperties.Name="POS System Login"
+                          AutomationProperties.HeadingLevel="1"/>
+                
+                <TextBox x:Name="UsernameTextBox"
+                        Header="Username"
+                        PlaceholderText="Enter username"
+                        MinHeight="32"
+                        AutomationProperties.Name="Username"
+                        AutomationProperties.HelpText="Enter your username to login"
+                        TabIndex="1"/>
+                
+                <PasswordBox x:Name="PasswordBox"
+                            Header="Password"
+                            PlaceholderText="Enter password"
+                            MinHeight="32"
+                            AutomationProperties.Name="Password"
+                            AutomationProperties.HelpText="Enter your password to login"
+                            TabIndex="2"/>
+                
+                <Button x:Name="LoginButton"
+                       Content="Login"
+                       HorizontalAlignment="Stretch"
+                       Background="Blue"
+                       Foreground="White"
+                       MinHeight="32"
+                       Click="LoginButton_Click"
+                       AutomationProperties.Name="Login Button"
+                       AutomationProperties.HelpText="Click to login to the POS system"
+                       TabIndex="3"/>
+                
+                <Button x:Name="SettingsButton"
+                       Content="Settings"
+                       HorizontalAlignment="Center"
+                       Background="Transparent"
+                       BorderThickness="0"
+                       Foreground="Blue"
+                       Click="SettingsButton_Click"
+                       AutomationProperties.Name="Settings"
+                       AutomationProperties.HelpText="Open application settings"
+                       TabIndex="4"/>
+                
+                <TextBlock x:Name="ErrorTextBlock"
+                          Foreground="Red"
+                          HorizontalAlignment="Center"
+                          Visibility="Collapsed"
+                          AutomationProperties.LiveSetting="Assertive"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>

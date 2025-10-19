@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Window x:Class="POS_System.Views.SupplierWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    
+    <Grid Background="{ThemeResource ApplicationPageBackgroundThemeBrush}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <!-- Header -->
+        <Border Grid.Row="0" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                Padding="24" Margin="0,0,0,16">
+            <StackPanel>
+                <TextBlock x:Name="WindowTitle" Text="Add Supplier" 
+                          FontSize="24" FontWeight="SemiBold"/>
+                <TextBlock Text="Enter supplier information" 
+                          FontSize="14" Opacity="0.7" Margin="0,4,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <!-- Form -->
+        <ScrollViewer Grid.Row="1" Padding="24,0">
+            <StackPanel Spacing="16" MaxWidth="500">
+                
+                <!-- Basic Information -->
+                <TextBlock Text="Basic Information" FontWeight="SemiBold" FontSize="16"/>
+                
+                <TextBox x:Name="NameTextBox" Header="Supplier Name *" 
+                         PlaceholderText="Enter supplier name"/>
+                
+                <TextBox x:Name="ContactPersonTextBox" Header="Contact Person" 
+                         PlaceholderText="Enter contact person name"/>
+
+                <!-- Contact Information -->
+                <TextBlock Text="Contact Information" FontWeight="SemiBold" FontSize="16" Margin="0,16,0,0"/>
+                
+                <TextBox x:Name="PhoneTextBox" Header="Phone" 
+                         PlaceholderText="Enter phone number"/>
+                
+                <TextBox x:Name="EmailTextBox" Header="Email" 
+                         PlaceholderText="Enter email address"/>
+
+                <!-- Address Information -->
+                <TextBlock Text="Address Information" FontWeight="SemiBold" FontSize="16" Margin="0,16,0,0"/>
+                
+                <TextBox x:Name="AddressTextBox" Header="Address" 
+                         PlaceholderText="Enter full address" 
+                         TextWrapping="Wrap" AcceptsReturn="True" Height="80"/>
+                
+                <Grid>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="16"/>
+                        <ColumnDefinition Width="*"/>
+                    </Grid.ColumnDefinitions>
+                    
+                    <TextBox x:Name="CityTextBox" Header="City" 
+                             PlaceholderText="Enter city" Grid.Column="0"/>
+                    
+                    <TextBox x:Name="PostalCodeTextBox" Header="Postal Code" 
+                             PlaceholderText="Enter postal code" Grid.Column="2"/>
+                </Grid>
+                
+                <TextBox x:Name="CountryTextBox" Header="Country" 
+                         Text="India" PlaceholderText="Enter country"/>
+
+                <!-- Business Information -->
+                <TextBlock Text="Business Information" FontWeight="SemiBold" FontSize="16" Margin="0,16,0,0"/>
+                
+                <TextBox x:Name="TaxNumberTextBox" Header="Tax Number" 
+                         PlaceholderText="Enter GST/Tax number"/>
+                
+                <NumberBox x:Name="PaymentTermsNumberBox" Header="Payment Terms (Days)" 
+                           Value="30" Minimum="0" Maximum="365"/>
+
+            </StackPanel>
+        </ScrollViewer>
+
+        <!-- Buttons -->
+        <Border Grid.Row="2" Background="{ThemeResource CardBackgroundFillColorDefaultBrush}" 
+                Padding="24" Margin="0,16,0,0">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Spacing="12">
+                <Button x:Name="CancelButton" Content="Cancel" 
+                        Click="CancelButton_Click" MinWidth="100"/>
+                <Button x:Name="SaveButton" Content="Save" 
+                        Click="SaveButton_Click" Style="{StaticResource AccentButtonStyle}" 
+                        MinWidth="100"/>
+            </StackPanel>
+        </Border>
+    </Grid>
+</Window>
